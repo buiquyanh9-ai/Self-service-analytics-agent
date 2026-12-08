@@ -48,6 +48,18 @@ Chạy workspace Apex ở cổng khác:
 # Linux/macOS/Git Bash: WORKSPACE=giaovan_apex PORT=8001 ./run.sh
 ```
 
+## Kết quả đo
+
+Đo ngày 15/11/2026, mỗi cấu hình một lượt, Router `claude-haiku-5.5`. Chi tiết và cách đo: [Tham chiếu – Kết quả đo](docs/05-tham-chieu.md#6-kết-quả-đo).
+
+| Bộ đánh giá | Kết quả | Thời gian chờ (trung vị · p90) |
+|---|---|---|
+| Astra, 41 câu (bán lẻ điện máy) | 41/41 đúng; 34 câu đi đường nhanh không gọi LLM | 0,2 s · 6,6 s |
+| Apex, 26 câu (giao vận) | 26/26 đúng sau khi sửa câu "doanh thu" mơ hồ (lượt đầu 25/26) | 0,4 s · 2,2 s |
+| Hội thoại nhiều lượt, 20 kịch bản, mô hình chấm | 18/20 kịch bản đạt (lượt đầu 14/20; 3 lỗi của bot đã sửa kèm test hồi quy) | 6,0 s · 9,7 s mỗi lượt |
+
+Bộ câu hỏi nhỏ và do nhóm tự viết, nên đây là kết quả kiểm tra hồi quy, không phải số đo tổng quát.
+
 ## Công nghệ và kiểm thử
 
 **FastAPI · DuckDB · HTML/CSS/JavaScript · Chart.js · OpenRouter/Claude**. Frontend không cần bước build.
